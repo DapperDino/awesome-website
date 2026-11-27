@@ -53,11 +53,12 @@ const gallery = defineCollection({
 		}),
 });
 
-const eventCollection = (dir: string) =>
+const eventCollection = (dir: string, extra: z.ZodRawShape = {}) =>
 	defineCollection({
 		loader: glob({ base: `./src/content/${dir}`, pattern: '**/*.md' }),
 		schema: ({ image }) =>
 			z.object({
+				...extra,
 				title: z.string(),
 				summary: z.string(),
 				startDate: z.coerce.date(),
@@ -71,7 +72,7 @@ const eventCollection = (dir: string) =>
 	});
 
 const exhibitions = eventCollection('exhibitions');
-const residencies = eventCollection('residencies');
+const residencies = eventCollection('residencies', { exhibition: reference('exhibitions').optional() });
 const workshops = eventCollection('workshops');
 
 export const collections = { about, collections: galleryCollections, gallery, home, exhibitions, residencies, workshops };

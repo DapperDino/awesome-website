@@ -5,6 +5,7 @@ startDate: 2026-06-01
 endDate: 2026-06-28
 location: "Coastal Studio, Cornwall"
 image: ../../assets/blog-placeholder-3.jpg
+exhibition: fruit-baskets
 ---
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum eget ligula at risus pharetra euismod non nec nisi.
 

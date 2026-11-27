@@ -1,5 +1,5 @@
 ---
-import { render, type CollectionEntry } from 'astro:content';
+import { getEntry, render, type CollectionEntry } from 'astro:content';
 import BaseHead from './BaseHead.astro';
 import EventCarousel from './EventCarousel.astro';
 import Footer from './Footer.astro';
@@ -19,6 +19,8 @@ const slides = [
 	{ src: image, alt: imageAlt ?? title },
 	...moreImages.map((m) => ({ src: m.src, alt: m.alt ?? title })),
 ];
+const exhibitionRef = 'exhibition' in entry.data ? entry.data.exhibition : undefined;
+const exhibition = exhibitionRef ? await getEntry(exhibitionRef) : undefined;
 const { Content } = await render(entry);
 ---
 
@@ -38,6 +40,15 @@ const { Content } = await render(entry);
 						<h1 class="font-title mt-0 mb-3 text-5xl font-bold">{title}</h1>
 						<p class="m-0 font-bold">{formatDateRange(startDate, endDate)}</p>
 						<p class="m-0 text-[rgb(var(--gray))]">{location}</p>
+							{
+								exhibition && (
+									<p class="mt-4 mb-0">
+										<a href={withBase(`/exhibitions/${exhibition.id}`)} class="font-bold">
+											Click here to see the exhibition: {exhibition.data.title} &rarr;
+										</a>
+									</p>
+								)
+							}
 					</div>
 				</div>
 				<div class="mt-8 [&>p]:m-0 [&>p]:mb-4 [&>p:last-child]:mb-0">
