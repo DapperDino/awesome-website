@@ -20,11 +20,15 @@ import { SITE_TITLE } from '../consts';
 			<p class="viewer-year m-0 mt-1 text-base"></p>
 			<p class="viewer-mediums m-0 mt-3 text-sm capitalize"></p>
 			<hr class="my-4 border-0 border-t border-neutral-300" />
-			<p class="viewer-description m-0 text-sm leading-relaxed"></p>
+			<p class="viewer-description m-0 text-sm leading-relaxed whitespace-pre-line"></p>
 			<p class="viewer-collection m-0 mt-3 text-sm">Part of <a class="text-[var(--accent-dark)]"></a></p>
 		<p class="viewer-themes m-0 mt-4 text-xs tracking-wide text-[rgb(var(--gray))] capitalize italic"></p>
 		</div>
 	</div>
+	<section class="viewer-notes mt-8 max-w-3xl font-serif text-[rgb(var(--gray-dark))]" hidden>
+		<h3 class="m-0 mb-2 text-sm tracking-[0.25em] uppercase">Artist's Notes</h3>
+		<p class="viewer-notes-text m-0 leading-relaxed whitespace-pre-line"></p>
+	</section>
 </dialog>
 
 <script>
@@ -37,6 +41,8 @@ import { SITE_TITLE } from '../consts';
 	const collectionEl = dialog.querySelector<HTMLElement>('.viewer-collection')!;
 	const collectionLink = collectionEl.querySelector('a')!;
 	const descEl = dialog.querySelector('.viewer-description')!;
+	const notesEl = dialog.querySelector<HTMLElement>('.viewer-notes')!;
+	const notesText = dialog.querySelector('.viewer-notes-text')!;
 
 	document.querySelectorAll<HTMLButtonElement>('[data-card]').forEach((card) => {
 		card.addEventListener('click', () => {
@@ -58,6 +64,8 @@ import { SITE_TITLE } from '../consts';
 				collectionLink.textContent = card.dataset.collectionName ?? '';
 			}
 			descEl.textContent = card.dataset.description ?? '';
+				notesText.textContent = card.dataset.artistNotes ?? '';
+				notesEl.hidden = !card.dataset.artistNotes;
 			dialog.showModal();
 			document.documentElement.classList.add('overflow-hidden');
 		});

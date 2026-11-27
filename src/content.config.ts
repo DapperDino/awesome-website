@@ -45,6 +45,7 @@ const gallery = defineCollection({
 		z.object({
 			name: z.string(),
 			description: z.string(),
+			artistNotes: z.string().optional(),
 			year: z.number().int(),
 			mediums: z.array(z.string()).default([]),
 			themes: z.array(z.string()).default([]),
